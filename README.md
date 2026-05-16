@@ -1,4 +1,4 @@
-# Trie Data Structure in Java
+# Trie Data Structure in Java 🖥️
 
 This project implements a **Trie**, also known as a **Prefix Tree**, in Java.
 
