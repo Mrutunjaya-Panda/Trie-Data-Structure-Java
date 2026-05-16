@@ -318,3 +318,9 @@ java TrieUse
 - `isTerminal` marks the end of a complete word.
 - `childCnt` helps during deletion.
 - `TrieNode` is kept with the `Trie` implementation in `Trie.java` for simplicity.
+
+# 👨‍💻 Author
+Mrutunjaya Panda
+
+# ⭐ Support
+If you found this useful, give it a ⭐ and feel free to fork!
