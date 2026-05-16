@@ -32,6 +32,122 @@ hi
 
 The words share the starting character `h`, so the Trie avoids storing repeated prefixes again and again.
 
+## Trie vs HashMap
+
+A `HashMap` can also be used to store words.
+
+For example:
+
+```java
+HashMap<String, Boolean> map = new HashMap<>();
+map.put("hello", true);
+map.put("hi", true);
+```
+
+This is good when we only want to check whether a complete word exists or not.
+
+But a Trie is different because it stores words by characters and shared prefixes.
+
+### HashMap Approach
+
+In a `HashMap`, each complete word is stored as one full key:
+
+```text
+hello
+hi
+world
+```
+
+Searching a complete word is usually very fast, around `O(1)` on average.
+
+But prefix-related operations are not natural in a HashMap.
+
+For example, if we want all words starting with:
+
+```text
+he
+```
+
+then with a HashMap, we may need to scan many stored words and check each one manually.
+
+### Trie Approach
+
+In a Trie, words are stored character by character:
+
+```text
+h -> e -> l -> l -> o
+|
+i
+```
+
+So prefixes are naturally represented as paths.
+
+If we want to find words starting with `"he"`, we first go to the node for `"he"`, and then print all words below that node.
+
+## How Trie Has an Edge Over HashMap
+
+Trie has an advantage over HashMap when the problem involves prefixes.
+
+Trie is better for:
+
+- Autocomplete systems
+- Dictionary word search
+- Prefix matching
+- Spell checking
+- Printing words in sorted order
+- Finding all words with a given prefix
+
+Example:
+
+```text
+Words: hello, help, helper, hi
+Prefix: hel
+```
+
+A Trie can directly reach the prefix path:
+
+```text
+h -> e -> l
+```
+
+Then it can explore below that node to find:
+
+```text
+hello
+help
+helper
+```
+
+With a HashMap, we would usually need to check every word and ask:
+
+```java
+word.startsWith("hel")
+```
+
+So for prefix-based tasks, Trie is more suitable and more structured.
+
+## When HashMap is Better
+
+HashMap is still better when we only need simple exact-word lookup.
+
+For example:
+
+```java
+map.containsKey("hello");
+```
+
+This is usually faster and simpler than using a Trie if we do not care about prefixes.
+
+So the simple comparison is:
+
+| Requirement | Better Choice |
+|---|---|
+| Exact word search only | HashMap |
+| Prefix search | Trie |
+| Autocomplete | Trie |
+| Sorted word traversal | Trie |
+| Simple key-value storage | HashMap |
+
 ## TrieNode Structure
 
 Each `TrieNode` stores:
